@@ -122,3 +122,18 @@ import OmegaBase2
 
 #check QuadraticPi.OmegaBase2.Schedule.cofinal_minors
 #print axioms QuadraticPi.OmegaBase2.Schedule.cofinal_minors
+
+#check QuadraticPi.OmegaBase2.Schedule.finite_cost_lt_two_eta
+#print axioms QuadraticPi.OmegaBase2.Schedule.finite_cost_lt_two_eta
+
+#check QuadraticPi.OmegaBase2.Schedule.numerator_ne_zero
+#print axioms QuadraticPi.OmegaBase2.Schedule.numerator_ne_zero
+
+#check QuadraticPi.OmegaBase2.Schedule.eventually_dyadic_minor_lower
+#print axioms QuadraticPi.OmegaBase2.Schedule.eventually_dyadic_minor_lower
+
+#check QuadraticPi.OmegaBase2.Schedule.ratio_tuple_exclusion
+#print axioms QuadraticPi.OmegaBase2.Schedule.ratio_tuple_exclusion
+
+#check QuadraticPi.OmegaBase2.Schedule.ratio_tuple_exclusion_of_epsilon
+#print axioms QuadraticPi.OmegaBase2.Schedule.ratio_tuple_exclusion_of_epsilon
