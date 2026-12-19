@@ -1,15 +1,32 @@
-# Ratio interpolation for the lemniscate period
+# Ratio-separated dyadic approximations to the lemniscate period
 
-Milestone 1 proves that ratio-separated written weights give nonzero full-row
-minors of the elliptic interpolation matrix for arbitrarily large cutoffs.
-This is a step toward studying binary digit changes of
-$\Omega=2\int_0^1(1-x^4)^{-1/2}\,dx$.
+## Milestone 2 · Tuple exclusion
 
-The main result is [`QuadraticPi.OmegaBase2.Schedule.cofinal_minors`](OmegaBase2.lean).
+For $\Omega=2\int_0^1(1-x^4)^{-1/2}\,dx$, the main theorem is
+[`QuadraticPi.OmegaBase2.Schedule.ratio_tuple_exclusion`](OmegaBase2/RatioTupleExclusion.lean).
 Fix $k\ge 8$, $T=2^k$, $m=100kT^2$, $d=32km$ and $D=2^d$.
-Take $m$ written pairs with nonzero integer numerators and integer
-denominators $q_i\ge2$. Write $w_i=\lceil\log q_i\rceil$.
-The hypotheses are $w_1>D$ and $w_{i+1}>D w_i$. For every lower cutoff
+Write $\varepsilon_*=128/T$. There are **no** $m$ written pairs
+$(p_i,q_i)$ with $p_i\in\mathbb Z$, $q_i=2^{n_i}$ and $n_i\ge1$ satisfying
+all three conditions
+
+$$
+\left|\Omega-\frac{p_i}{q_i}\right|\le q_i^{-(1+\varepsilon_*)},
+\qquad D<w_1,\qquad D w_i<w_{i+1},
+\qquad w_i=\lceil\log q_i\rceil .
+$$
+
+The logarithm is natural. Fractions may be unreduced and different entries
+may represent the same value. The approximation forces $p_i\ne0$ because
+the error is less than one and $\Omega\ge2$. For any real $\varepsilon>0$,
+`ratio_tuple_exclusion_of_epsilon` uses
+$k=\max(8,\lceil\log_2(128/\varepsilon)\rceil)$ and the error exponent
+$1+\varepsilon$. The fixed-$k$ theorem uses $\varepsilon_*$ directly.
+
+## Milestone 1 · Cofinal nonzero minors
+
+[`Schedule.cofinal_minors`](OmegaBase2/RatioMinors.lean) takes nonzero integer
+numerators and arbitrary integer denominators $q_i\ge2$ with the same
+first and adjacent log-weight inequalities. For every lower cutoff
 $L$ the theorem supplies a positive $H\ge L$, a sufficient truncation $S$
 and an injective selection of columns with nonzero determinant.
 
@@ -37,17 +54,23 @@ exceptional denominator.
   nonzero selected minors. Each fixed coordinate separates the Gaussian
   grid because its multiplier is nonzero. Different coordinates may
   represent equal fractions.
-* [OmegaBase2](OmegaBase2.lean) combines these results and bounds the
-  finite costs at $X=(8m+16)T^2+1$.
+* [RatioMinors](OmegaBase2/RatioMinors.lean) combines these results and
+  bounds the arithmetic and analytic costs by $E_a+E_b<2t^2$ at
+  $t=1/T$, $X=(8m+16)T^2+1$.
+* [RatioTupleExclusion](OmegaBase2/RatioTupleExclusion.lean) waits until
+  the cheap-label count is small enough, $e_H<t^2$ and $c_H>2$. It then
+  chooses one nonzero minor. Gaussian integer clearing with base two and
+  cofactor one gives the lower bound on its normalized log modulus.
+  The analytic upper bound uses the cleared monomial growth estimate.
+  The total error is below $3t^2$, too small for either the collision
+  branch or the displacement branch with gap $G>4t^2$.
 
-## Open boundaries
+## Milestone 3 · Open
 
-[Milestone 2](https://github.com/DollhouseMCP/omega-base2-digits-lean/issues/2)
-still needs the arithmetic and analytic
-contradiction on the same minor for arbitrary written dyadic pairs.
 [Milestone 3](https://github.com/DollhouseMCP/omega-base2-digits-lean/issues/3)
-still needs the block counting argument and
-optimization. No quantitative binary digit-change rate is claimed here.
+still needs the binary block marking, counting argument and optimization.
+**No quantitative lower bound on the base-2 digit-change count
+$C_\Omega(N)$ is claimed here.**
 
 ## Reproduction
 
@@ -70,7 +93,9 @@ lake env leanchecker -v OmegaBase2
 [Axioms.lean](Axioms.lean) lists the public theorems. The audit requires
 exactly `propext`, `Classical.choice` and `Quot.sound` for each.
 [Controls.lean](Controls.lean) checks four exact schedules, strict
-boundaries and the equal-value dyadic example.
+boundaries, nonzero numerators, and repeated rational values at the
+actual tuple dimension. It also tests the unreduced pair
+$(p,2^n),(2p,2^{n+1})$ against the exclusion signature.
 [Ubuntu CI](.github/workflows/lean.yml) builds lean4export at `076e8e57`
 and Nanoda at `7aa17cf6`, then replays the dependency closure of the
 same endpoints with unpermitted axioms treated as hard errors.

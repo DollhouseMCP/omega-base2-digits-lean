@@ -84,3 +84,59 @@ example : ¬ CoordinatewiseDistinct (centersForEPA toy 2 rfl ![0, 2] ![2, 4]) :=
   have he : (0 : Fin 4) = 1 := h (0 : Fin 2) (a₁ := (0 : Fin 4)) (a₂ := (1 : Fin 4))
     (by simp [centersForEPA, LemniscateDeterminant.centers, LemniscateArithmetic.center])
   exact absurd he (by decide)
+
+-- On the actual schedule, every coordinate can represent 1. The written
+-- exponents are free to grow as fast as the adjacent inequalities require.
+open LemniscateExponentConditional in
+example {k : ℕ} (hk : 8 ≤ k) (n : Fin (m k) → ℕ) (hn : ∀ i, 1 ≤ n i)
+    (hsep : Adjacent hk (rationalLogWeights (fun i => 2 ^ n i))) :
+    let s := scalarData hk
+    let q := fun i => (2 : ℕ) ^ n i
+    let p := fun i => (q i : ℤ)
+    (∀ i, (p i : ℚ) / q i = 1) ∧
+    ∀ L : ℕ, ∃ H : ℕ, L ≤ H ∧ 0 < H ∧
+      ∃ S : ℕ, (H : ℚ) ≤ (S : ℚ) * s.B.v0 ∧
+        ∃ selection : Row s q H → Column s q H, Function.Injective selection ∧
+          (minor s p q S H selection).det ≠ 0 := by
+  intro s q p
+  have hq (i) : 2 ≤ q i := by
+    simpa only [pow_one] using Nat.pow_le_pow_right (by decide : 0 < 2) (hn i)
+  have hpos (i) : 0 < q i := lt_of_lt_of_le (by decide) (hq i)
+  have hp (i) : p i ≠ 0 := Int.ofNat_ne_zero.mpr (hpos i).ne'
+  refine ⟨?_, cofinal_minors hk p q hp hq hsep⟩
+  intro i
+  rw [show (p i : ℚ) = q i by simp [p]]
+  exact div_self (by exact_mod_cast (hpos i).ne')
+
+-- The first two entries have equal value. Consecutive exponents cannot
+-- satisfy the gaps. Check the exclusion's input type, without assuming
+-- that any tuple satisfies the conjunction it rules out.
+example {k : ℕ} (hk : 8 ≤ k) (p : ℤ) (n : ℕ) (hn : 1 ≤ n) :
+    let P := fun i : Fin (m k) => if i.val = 0 then p else 2*p
+    let N := fun i : Fin (m k) => if i.val = 0 then n else n+1
+    let q := fun i => (2 : ℕ) ^ N i
+    (∃ i j, i ≠ j ∧ (P i : ℚ) / q i = (P j : ℚ) / q j) ∧
+    ¬ ((∀ i, |Lemniscate.Omega - (P i : ℝ) / q i| ≤
+        (q i : ℝ) ^ (-(1 + (εStar k : ℝ)))) ∧ Adjacent hk (rationalLogWeights q)) := by
+  intro P N q
+  constructor
+  · have hm := (dimension_bounds hk).1
+    refine ⟨⟨0, by omega⟩, ⟨1, by omega⟩, by simp, ?_⟩
+    change (p : ℚ) / ((2 : ℕ)^n : ℕ) = ((2*p : ℤ) : ℚ) / ((2 : ℕ)^(n+1) : ℕ)
+    push_cast
+    rw [pow_succ]
+    field_simp
+  · rintro ⟨herr, hsep⟩
+    apply ratio_tuple_exclusion hk
+    refine ⟨P, N, ?_, herr, hsep⟩
+    intro i
+    unfold N
+    split <;> omega
+
+-- Even for an unreduced pair the approximation alone excludes p = 0.
+example (k n : ℕ) (p : ℤ) (hn : 1 ≤ n)
+    (herr : |Lemniscate.Omega - (p : ℝ) / ((2 : ℕ)^n : ℕ)| ≤
+      (((2 : ℕ)^n : ℕ) : ℝ) ^ (-(1 + (εStar k : ℝ)))) : p ≠ 0 := by
+  have hq : 2 ≤ (2 : ℕ)^n := by
+    simpa only [pow_one] using Nat.pow_le_pow_right (by decide : 0 < 2) hn
+  exact numerator_ne_zero hq (by unfold εStar t T; positivity) herr
