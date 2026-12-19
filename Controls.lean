@@ -108,9 +108,8 @@ example {k : ℕ} (hk : 8 ≤ k) (n : Fin (m k) → ℕ) (hn : ∀ i, 1 ≤ n i)
   rw [show (p i : ℚ) = q i by simp [p]]
   exact div_self (by exact_mod_cast (hpos i).ne')
 
--- The first two entries have equal value. Consecutive exponents cannot
--- satisfy the gaps. Check the exclusion's input type, without assuming
--- that any tuple satisfies the conjunction it rules out.
+-- Check the exclusion's input type with two equal written values.
+-- An independent check of the failed gap follows below.
 example {k : ℕ} (hk : 8 ≤ k) (p : ℤ) (n : ℕ) (hn : 1 ≤ n) :
     let P := fun i : Fin (m k) => if i.val = 0 then p else 2*p
     let N := fun i : Fin (m k) => if i.val = 0 then n else n+1
@@ -140,3 +139,76 @@ example (k n : ℕ) (p : ℤ) (hn : 1 ≤ n)
   have hq : 2 ≤ (2 : ℕ)^n := by
     simpa only [pow_one] using Nat.pow_le_pow_right (by decide : 0 < 2) hn
   exact numerator_ne_zero hq (by unfold εStar t T; positivity) herr
+
+-- The pair (p, 2^n), (2p, 2^(n+1)) has weights w, w' with w' ≤ w+1.
+-- The first gap would already force w > D ≥ 2, regardless of the numerators.
+example {k : ℕ} (hk : 8 ≤ k) (n : ℕ) :
+    let q := fun i : Fin (m k) => (2 : ℕ) ^ (if i.val = 0 then n else n+1)
+    ¬ Adjacent hk (rationalLogWeights q) := by
+  intro q h
+  have hm := (dimension_bounds hk).1
+  have hd : 2 ≤ D k := by
+    have : 1 ≤ d k := by unfold d; nlinarith
+    exact Nat.pow_le_pow_right (by decide : 0 < 2) this
+  let w := ⌈Real.log ((2 : ℕ)^n : ℕ)⌉₊
+  let w' := ⌈Real.log ((2 : ℕ)^(n+1) : ℕ)⌉₊
+  have h₀ : (D k : ℚ) < w := h.1
+  have h₁ : (D k : ℚ) * w < w' := h.2 ⟨0, by omega⟩ ⟨1, by omega⟩ rfl
+  have hu : w' ≤ w + 1 := by
+    apply Nat.ceil_le.mpr
+    have hw : Real.log ((2 : ℕ)^n : ℕ) ≤ (w : ℝ) := Nat.le_ceil _
+    push_cast at hw ⊢
+    rw [Real.log_pow] at hw ⊢
+    push_cast
+    linarith [Real.log_two_lt_d9]
+  have ha : D k < w := by exact_mod_cast h₀
+  have hb : D k * w < w' := by exact_mod_cast h₁
+  nlinarith
+
+-- Finite binary expansions use trailing zeros. At N = 2 only edge 1 can count.
+example (x : ℝ) : digitChanges x 0 = 0 ∧ digitChanges x 1 = 0 := by
+  simp [digitChanges, changes]
+
+example : binaryDigit (1/2) 1 = 1 ∧ binaryDigit (1/2) 2 = 0 ∧
+    digitChanges (1/2) 2 = 1 ∧ digitChanges (3/4) 2 = 0 ∧ digitChanges (3/4) 3 = 1 := by
+  unfold digitChanges changes
+  rw [show Finset.Ico 1 2 = ({1} : Finset ℕ) by decide,
+    show Finset.Ico 1 3 = ({1,2} : Finset ℕ) by decide]
+  norm_num [binaryDigit, Finset.filter_insert, Finset.filter_singleton]
+
+-- 1/3 starts .0101. Each of these four digits ends its own run.
+example : (runEnds (1/3) 1 5).card = digitChanges (1/3) 4 + 1 ∧
+    digitChanges (1/3) 4 = 3 := by
+  refine ⟨runEnds_card _ _ _ (by decide), ?_⟩
+  unfold digitChanges changes
+  rw [show Finset.Ico 1 4 = ({1,2,3} : Finset ℕ) by decide]
+  norm_num [binaryDigit, Finset.filter_insert, Finset.filter_singleton]
+
+-- A two-zero run at digits 2,3 of .1001 and a two-one run in .011.
+-- The latter attains the non-strict bound exactly.
+example :
+    (∀ i : ℕ, 1 < i → i ≤ 3 → binaryDigit (9/16) i = 0) ∧
+    |(9/16 : ℝ) - (⌊(2 : ℝ) * (9/16)⌋ : ℝ) / 2| < 1/2^3 ∧
+    (∀ i : ℕ, 1 < i → i ≤ 3 → binaryDigit (3/8) i = 1) ∧
+    |(3/8 : ℝ) - ((⌊(2 : ℝ) * (3/8)⌋ : ℝ) + 1) / 2| = 1/2^3 := by
+  refine ⟨?_, by norm_num, ?_, by norm_num⟩ <;>
+    intro i hi hu <;> interval_cases i <;> norm_num [binaryDigit]
+
+-- Five marks with ℓ = 2. One-based ranks 3 and 5 select block indices 3 and 8.
+example :
+    let S : Finset ℕ := {0,1,3,4,8}
+    let f := selectedBlock S (r := 2) (ℓ := 2) (by decide)
+    f 0 = 3 ∧ f 1 = 8 ∧ 2 ≤ f 0 ∧ f 0 + 2 ≤ f 1 := by
+  have hs : ({0,1,3,4,8} : Finset ℕ).sort = [0,1,3,4,8] := by
+    rw [Finset.sort_insert (· ≤ ·) (by decide) (by decide),
+      Finset.sort_insert (· ≤ ·) (by decide) (by decide),
+      Finset.sort_insert (· ≤ ·) (by decide) (by decide),
+      Finset.sort_insert (· ≤ ·) (by decide) (by decide)]
+    simp
+  simp only [selectedBlock, Finset.orderEmbOfFin_apply, hs]
+  change 3 = 3 ∧ 8 = 8 ∧ 2 ≤ 3 ∧ 3 + 2 ≤ 8
+  decide
+
+example : digitScale (2^72) = 8 ∧ 8 ≤ digitScale (2^72) ∧
+    m (digitScale (2^72)) * spacing (digitScale (2^72)) < 2^72 / 2 := by
+  decide

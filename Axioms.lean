@@ -137,3 +137,45 @@ import OmegaBase2
 
 #check QuadraticPi.OmegaBase2.Schedule.ratio_tuple_exclusion_of_epsilon
 #print axioms QuadraticPi.OmegaBase2.Schedule.ratio_tuple_exclusion_of_epsilon
+
+#check QuadraticPi.OmegaBase2.Schedule.runEnds_card
+#print axioms QuadraticPi.OmegaBase2.Schedule.runEnds_card
+
+#check QuadraticPi.OmegaBase2.Schedule.binaryDigit_le_one
+#print axioms QuadraticPi.OmegaBase2.Schedule.binaryDigit_le_one
+
+#check QuadraticPi.OmegaBase2.Schedule.run_error
+#print axioms QuadraticPi.OmegaBase2.Schedule.run_error
+
+#check QuadraticPi.OmegaBase2.Schedule.long_run
+#print axioms QuadraticPi.OmegaBase2.Schedule.long_run
+
+#check QuadraticPi.OmegaBase2.Schedule.marked_approximation
+#print axioms QuadraticPi.OmegaBase2.Schedule.marked_approximation
+
+#check QuadraticPi.OmegaBase2.Schedule.selectedBlock_spacing
+#print axioms QuadraticPi.OmegaBase2.Schedule.selectedBlock_spacing
+
+#check QuadraticPi.OmegaBase2.Schedule.marked_card_le
+#print axioms QuadraticPi.OmegaBase2.Schedule.marked_card_le
+
+#check QuadraticPi.OmegaBase2.Schedule.internalChanges_sum_le
+#print axioms QuadraticPi.OmegaBase2.Schedule.internalChanges_sum_le
+
+#check QuadraticPi.OmegaBase2.Schedule.digitChanges_lower_finite
+#print axioms QuadraticPi.OmegaBase2.Schedule.digitChanges_lower_finite
+
+#check QuadraticPi.OmegaBase2.Schedule.block_loss_le
+#print axioms QuadraticPi.OmegaBase2.Schedule.block_loss_le
+
+#check QuadraticPi.OmegaBase2.Schedule.digitScale_bounds
+#print axioms QuadraticPi.OmegaBase2.Schedule.digitScale_bounds
+
+#check QuadraticPi.OmegaBase2.Schedule.omega_binary_digitChanges_lower
+#print axioms QuadraticPi.OmegaBase2.Schedule.omega_binary_digitChanges_lower
+
+#check QuadraticPi.OmegaBase2.Schedule.omega_binary_digitChanges_eventually
+#print axioms QuadraticPi.OmegaBase2.Schedule.omega_binary_digitChanges_eventually
+
+#check QuadraticPi.OmegaBase2.Schedule.omega_binary_digitChanges_superLog
+#print axioms QuadraticPi.OmegaBase2.Schedule.omega_binary_digitChanges_superLog

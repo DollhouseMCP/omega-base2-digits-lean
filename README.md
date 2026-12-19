@@ -1,8 +1,29 @@
-# Ratio-separated dyadic approximations to the lemniscate period
+# Binary digit changes of the lemniscate period
+
+**PRIVATE — NOT PUBLISHED** · Milestones 1–3 complete
+
+## Milestone 3 · Quantitative digit changes
+
+Let $\Omega=2\int_0^1(1-x^4)^{-1/2}\,dx$. Write
+$d_i=\lfloor 2^i\Omega\rfloor\bmod 2$ for $i\ge1$ and
+$C_\Omega(N)=\#\{1\le i<N:d_i\ne d_{i+1}\}$.
+For every natural number $N$ with $\lfloor\log_2 N\rfloor\ge2^{72}$,
+[**`QuadraticPi.OmegaBase2.Schedule.omega_binary_digitChanges_lower`**](OmegaBase2/DigitChanges.lean)
+proves
+
+$$
+ C_\Omega(N)\ \ge\ 2^{-17}
+ \frac{(\log N)^{5/4}}{(\log\log N)^{3/4}}.
+$$
+
+Unsubscripted logarithms are natural. The same module gives the eventual
+bound and $C_\Omega(N)/\log N\to\infty$. We make no optimality claim for
+the exponent. The [private companion note](docs/companion-note.md)
+gives the proof, exact declarations, comparisons and verification steps.
 
 ## Milestone 2 · Tuple exclusion
 
-For $\Omega=2\int_0^1(1-x^4)^{-1/2}\,dx$, the main theorem is
+The input to the digit argument is
 [`QuadraticPi.OmegaBase2.Schedule.ratio_tuple_exclusion`](OmegaBase2/RatioTupleExclusion.lean).
 Fix $k\ge 8$, $T=2^k$, $m=100kT^2$, $d=32km$ and $D=2^d$.
 Write $\varepsilon_*=128/T$. There are **no** $m$ written pairs
@@ -64,13 +85,10 @@ exceptional denominator.
   The analytic upper bound uses the cleared monomial growth estimate.
   The total error is below $3t^2$, too small for either the collision
   branch or the displacement branch with gap $G>4t^2$.
-
-## Milestone 3 · Open
-
-[Milestone 3](https://github.com/DollhouseMCP/omega-base2-digits-lean/issues/3)
-still needs the binary block marking, counting argument and optimization.
-**No quantitative lower bound on the base-2 digit-change count
-$C_\Omega(N)$ is claimed here.**
+* [DigitChanges](OmegaBase2/DigitChanges.lean) marks blocks with fewer than
+  $T/256$ internal changes. With $\ell=d+3$, more than $m\ell$ marks
+  would give an excluded tuple at one-based ranks
+  $\ell+1,2\ell+1,\ldots,m\ell+1$. An integer scale choice gives the explicit rate.
 
 ## Reproduction
 
@@ -95,7 +113,9 @@ exactly `propext`, `Classical.choice` and `Quot.sound` for each.
 [Controls.lean](Controls.lean) checks four exact schedules, strict
 boundaries, nonzero numerators, and repeated rational values at the
 actual tuple dimension. It also tests the unreduced pair
-$(p,2^n),(2p,2^{n+1})$ against the exclusion signature.
+$(p,2^n),(2p,2^{n+1})$ against the exclusion signature and independently
+rules out its adjacent gap. Digit controls cover terminating and periodic
+expansions, run endpoints, the selected ranks and the threshold $J=2^{72}$.
 [Ubuntu CI](.github/workflows/lean.yml) builds lean4export at `076e8e57`
 and Nanoda at `7aa17cf6`, then replays the dependency closure of the
 same endpoints with unpermitted axioms treated as hard errors.
