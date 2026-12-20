@@ -2,9 +2,9 @@
 
 **Binary Digit Changes of the Lemniscate Period**
 
-Mick Darling, Dollhouse Research · 19 December 2026 · Private draft
+Mick Darling, Dollhouse Research · 20 December 2026
 
-The manuscript text is primarily AI-generated. Mick Darling directed the research and specified the mathematical target. The proof revision is `e4fb9b2f0f17033fc0701c3a1e32d17ac6656ed2`. This documentation change leaves the Lean development unchanged.
+The manuscript text is primarily AI-generated. Mick Darling directed the research and specified the mathematical target. The proof revision is `e4fb9b2f0f17033fc0701c3a1e32d17ac6656ed2`. The Lean development is unchanged.
 
 ## Roles and limits
 
@@ -28,4 +28,4 @@ See [Mathematical Tooling & Formal Verification](https://dollhouseresearch.com/r
 
 The formal results rest on the Lean 4.34.1 kernel with unmodified upstream Mathlib at `d13f23b723b8a846827a245b89c10fc7d3f11612`, the standard axioms `[propext, Classical.choice, Quot.sound]` and independent Nanoda replay of the exported closure. The proof uses the frozen cubic distribution and earlier Dollhouse Research work identified in the manuscript. The review and timestamp records provide provenance. Neither automated review nor timestamps certify mathematical correctness. The kernels do not check the historical discussion, authorship or fidelity of the prose translation. No claim of line-by-line human verification is made.
 
-The companion files `REPRODUCIBILITY.md` and `AXIOM-AND-REPLAY-RECEIPTS.txt` give the commands, tool revisions and results. This is a private manuscript package. It has not been submitted for publication.
+The companion files `REPRODUCIBILITY.md` and `AXIOM-AND-REPLAY-RECEIPTS.txt` give the commands, tool revisions and results. The manuscript and verification package have been prepared for public release and submission to Hexagon.
