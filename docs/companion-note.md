@@ -1,6 +1,6 @@
 # Binary digit changes of the lemniscate period
 
-**PRIVATE — NOT PUBLISHED**
+[Paper (PDF)](../paper/main.pdf) · [Reproduction guide](../paper/REPRODUCIBILITY.md)
 
 ## Result
 
@@ -265,7 +265,8 @@ theorem omega_binary_digitChanges_superLog :
 
 ## Verification and reproducibility
 
-Use a fresh private checkout at the PR head, elan, Python 3.11 or later,
+Use a fresh checkout of proof commit
+`e4fb9b2f0f17033fc0701c3a1e32d17ac6656ed2`, elan, Python 3.11 or later,
 Git, curl, tar, shasum and a Rust toolchain with Cargo. The
 [toolchain](../lean-toolchain) selects Lean 4.34.1. The
 [manifest](../lake-manifest.json) pins Mathlib
@@ -317,7 +318,7 @@ Milestone 2 audit.
 
 The [hosted workflow](../.github/workflows/lean.yml) repeats the build,
 audit, controls, guard and independent replay on Ubuntu. The
-[Milestone 3 pull request](https://github.com/DollhouseMCP/omega-base2-digits-lean/pulls?q=is%3Apr+head%3Afeat%2F3-quantitative-digit-rate)
+[Milestone 3 pull request](https://github.com/DollhouseMCP/omega-base2-digits-lean/pull/5)
 identifies the exact head and its run. In the linked job, the step
 **Replay all public endpoints with Nanoda** records the full tool revisions,
 ordered endpoints, export SHA-256, declaration count and both exit statuses.

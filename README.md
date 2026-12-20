@@ -1,6 +1,6 @@
 # Binary digit changes of the lemniscate period
 
-**PRIVATE — NOT PUBLISHED** · Milestones 1–3 complete
+[Paper (PDF)](paper/main.pdf) · [Lean repository](https://github.com/DollhouseMCP/omega-base2-digits-lean) · [Reproduction guide](paper/REPRODUCIBILITY.md) · [AI methodology](paper/AI-METHODOLOGY.md) · [Verification receipts](paper/AXIOM-AND-REPLAY-RECEIPTS.txt)
 
 ## Milestone 3 · Quantitative digit changes
 
@@ -18,7 +18,7 @@ $$
 
 Unsubscripted logarithms are natural. The same module gives the eventual
 bound and $C_\Omega(N)/\log N\to\infty$. We make no optimality claim for
-the exponent. The [private companion note](docs/companion-note.md)
+the exponent. The [companion note](docs/companion-note.md)
 gives the proof, exact declarations, comparisons and verification steps.
 
 ## Milestone 2 · Tuple exclusion

@@ -1,10 +1,10 @@
 # Reproducing Binary Digit Changes of the Lemniscate Period
 
-Mick Darling, Dollhouse Research · 19 December 2026 · Private draft
+Mick Darling, Dollhouse Research · 20 December 2026
 
 ## Proof snapshot
 
-Use a fresh private checkout at the merged proof commit. The paper is a later documentation addition. To build the paper use the checkout containing this file.
+For the Lean build, use a fresh checkout of the GitHub repository `DollhouseMCP/omega-base2-digits-lean` at the proof commit below. The paper was added later. Build it from the revision containing this guide.
 
 | Component | Version or revision |
 | --- | --- |
@@ -46,7 +46,22 @@ cargo build --manifest-path .lake/nanoda/Cargo.toml --locked --release -j 2 \
 bash scripts/check_external_kernel.sh .lake/lean4export .lake/nanoda .lake/audit
 ```
 
-The external script pins both tools, exports the ordered endpoints of `Axioms.lean` and treats any other axiom as a hard error. Compare the 60 results and the 123,416-declaration replay with `AXIOM-AND-REPLAY-RECEIPTS.txt`. The export hash covers the NDJSON stream. The attested manifest covers a different set of files. To check the archive, compare the digest of `manifest.sha256` and the value inside `commitment.txt` with the receipts, then check the original signatures and timestamp proofs from the private bundle. No new timestamp is needed.
+The external script pins both tools, exports the ordered endpoints of `Axioms.lean` and treats any other axiom as a hard error. Compare the 60 results and the 123,416-declaration replay with `AXIOM-AND-REPLAY-RECEIPTS.txt`. The export hash covers the NDJSON stream. The attested manifest covers a different set of files.
+
+## Verification records
+
+At publication, the public verification receipts are archived with the
+public release and Zenodo deposit in the attestation pack. These include the SHA-256
+manifest, Ed25519 signature and public key, RFC 3161 responses (.tsr)
+and OpenTimestamps proofs (.ots). No private key is included. The original
+proof-stage timestamp receipts are also available on request.
+
+The tracked text receipt (AXIOM-AND-REPLAY-RECEIPTS.txt) and the
+commit-pinned reproduction procedure (REPRODUCIBILITY.md) are the primary
+durable evidence. The GitHub Actions job URLs are secondary pointers.
+GitHub retains job logs for 90 days by default.
+
+To check the pack, compare the digest of `manifest.sha256` and the value inside `commitment.txt` with the tracked receipt, then verify the signatures and timestamp proofs. The pack is optional for Lean replay.
 
 ## Statement checks
 
@@ -59,7 +74,7 @@ The external script pins both tools, exports the ordered endpoints of `Axioms.le
 
 Install pdfLaTeX, BibTeX, the plain bibliography style and Poppler (including `pdfinfo` for the build and `pdftoppm` for inspection). Use a full TeX Live installation or install the packages in the preamble and their dependencies. In particular, include NewTX, Inconsolata, microtype, booktabs, fancyhdr, titlesec and `upquote`. Inconsolata loads `upquote.sty` implicitly. On minimal TeX Live installations also check for `xpatch`, `xstring`, `mweights`, `scalefnt.sty` (carlisle) and `centernot.sty` (oberdiek).
 
-The local build used pdfTeX 3.141592653-2.6-1.40.29 and BibTeX 0.99e (TeX Live 2026). From the documentation checkout root build in a temporary directory.
+The release build reported `pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026)` and `BibTeX 0.99e (TeX Live 2026)`. From the documentation checkout root build in a temporary directory.
 
 ```sh
 set -eu
