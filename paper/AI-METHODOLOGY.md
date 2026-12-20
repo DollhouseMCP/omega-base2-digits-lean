@@ -8,13 +8,13 @@ The manuscript text is primarily AI-generated. Mick Darling directed the researc
 
 ## Roles and limits
 
-- Google Antigravity (Jarvis) coordinated work across platforms and model families.
+- DollhouseMCP's Jarvis ensemble (`jarvis-ensemble`), running on Google Antigravity (`Gemini Neon`), coordinated work across platforms and model families.
 - OpenAI Codex contributed to proof development, manuscript drafting, source comparison, literature checks and local packaging. The drafting environment reported Codex CLI `0.179.0-alpha.5.1` with configured model label `gpt-6.3-astra` and reasoning effort `high`. These are drafting-session data. They do not identify the model behind every earlier run.
 - Anthropic Claude (Fable) conducted an independent read-only review of the Milestone 3 pull request at `8d0e51c5bc3fe5d7196c0ac3225ee429ac53659b`. It rederived the constants and checked the indexing, run endpoints, sorted ranks and threshold. It reported no blocking findings. Fable did not run Lean, inspect the vendored integral definition, or verify hosted jobs.
 - Anthropic Claude Fable (`claude-fable-5-2`) independently conducted the Round 1 HumanLean publication fidelity audit of PR #7 at `6ed4fdc7c5a139d74202b118084f9cfbe9001b76`. It compared the manuscript with the Lean declarations and flagged the archive wording, printed links and submission disclosures. It did not rerun Lean or Nanoda. The Dollhouse `math-publication-ensemble` supplied `paper-to-lean-adversarial-referee`, `lean4-claim-to-declaration-mapping`, `lean4-proof-narrative-and-scope-audit` and `hexagon-ai-disclosure-and-metadata`.
 - OpenAI Dot (Puck) independently verified the hosted external replay records for the pull request and merged proof, according to the project verification record. The drafting pass also compared both job logs directly.
 
-For Jarvis, Puck and prior Codex and Claude work, the version record is incomplete (earlier session model builds not individually recorded). The Fable model ID above applies specifically to the Round 1 publication audit.
+For earlier sessions across Google Antigravity (Gemini Neon), Puck, Codex and Claude, exact sub-build identifiers were not individually recorded. The Fable model ID above applies specifically to the Round 1 publication audit.
 
 DollhouseMCP portable modular ensembles supported the review. The drafting environment reported server version `2.1.3`.
 
