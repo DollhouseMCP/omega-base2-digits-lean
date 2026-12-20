@@ -54,8 +54,17 @@ OpenTimestamps BITCOIN | digest and structure checks passed
 
 The bundle predates completion of the merged-main job. The block times
 refer to anchoring of the commitment. They do not date the later job result.
-Original signatures, timestamp responses and OTS proofs remain in the
-separate private archive. This transcript is not a replacement for them.
+
+At publication, the public verification receipts are archived with the
+public release and Zenodo deposit in the attestation pack. These include the SHA-256
+manifest, Ed25519 signature and public key, RFC 3161 responses (.tsr)
+and OpenTimestamps proofs (.ots). No private key is included. The original
+proof-stage timestamp receipts are also available on request.
+
+The tracked text receipt (AXIOM-AND-REPLAY-RECEIPTS.txt) and the
+commit-pinned reproduction procedure (REPRODUCIBILITY.md) are the primary
+durable evidence. The GitHub Actions job URLs are secondary pointers.
+GitHub retains job logs for 90 days by default.
 
 Axiom output in export order | 60 public declarations
 'PiExchange.frameExchange' depends on axioms: [propext, Classical.choice, Quot.sound]

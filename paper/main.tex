@@ -520,17 +520,17 @@ bound for the last exceptional denominator of an individual approximation.
 
 \clearpage
 \section{Methodology, Tooling, and Verification}
-Mick Darling directed the research. The cross-family workflow used
-Google Antigravity (Jarvis) for orchestration and OpenAI Codex
-(\lean{gpt-6.3-astra}) for development and drafting. Anthropic Claude
-(Fable) independently reviewed the Milestone~3 sources read-only,
-including the endpoint cases and the constants. OpenAI Dot (Puck)
-independently verified the hosted replay records for the pull request
-and merged proof. The drafting environment reported Codex CLI
-\lean{0.179.0-alpha.5.1} and DollhouseMCP server \lean{2.1.3}.
+Mick Darling directed the research. The manuscript prose is primarily
+AI-generated, and no line-by-line human verification is claimed.
+Google Antigravity (Jarvis) coordinated the work. OpenAI Codex
+(\lean{gpt-6.3-astra}) helped develop the proof and draft the paper.
+Anthropic Claude (Fable) independently reviewed the Milestone~3 sources,
+including endpoints and constants. OpenAI Dot (Puck) checked the hosted
+replay records for the pull request and merged proof.
 
-The DollhouseMCP portable modular ensembles supported four checks.
-See \href{https://dollhouseresearch.com/research/mathematical-tooling/}{Mathematical Tooling \& Formal Verification} for the workflow.
+The drafting environment used Codex CLI \lean{0.179.0-alpha.5.1} and
+DollhouseMCP \lean{2.1.3}. Its
+\href{https://dollhouseresearch.com/research/mathematical-tooling/}{portable modular ensembles} supported four checks.
 \begin{center}\small
 \begin{tabular}{@{}ll@{}}
 \lean{diophantine-transcendence-referee} & Diophantine arguments\\
@@ -541,17 +541,15 @@ See \href{https://dollhouseresearch.com/research/mathematical-tooling/}{Mathemat
 \end{center}
 
 \noindent
-The Lean sources are on GitHub at \lean{DollhouseMCP/omega-base2-digits-lean}
-(proof commit \lean{e4fb9b2}). The formal evidence rests on the Lean~4.34.1 kernel, independent Nanoda
-replay and unmodified upstream Mathlib, revision
-\lean{d13f23b723b8a846827a245b89c10fc7d3f11612}.
-All 60 public theorems report exactly
-\lean{[propext, Classical.choice, Quot.sound]}. The two hosted checks
-exported the same closure and replayed 123,416 declarations without
-errors. The separate receipts identify the proof revisions, tool pins
-and timestamped bundle. Kernel checks cover the formal statements.
-Translation into prose, attribution and historical comparisons remain
-matters for review.
+Lean sources: \url{https://github.com/DollhouseMCP/omega-base2-digits-lean}\\
+Proof commit: \lean{e4fb9b2f0f17033fc0701c3a1e32d17ac6656ed2}\\
+Unmodified upstream Mathlib: \lean{d13f23b723b8a846827a245b89c10fc7d3f11612}
+
+Lean~4.34.1 reports exactly \lean{[propext, Classical.choice, Quot.sound]}
+for all 60 public theorems. Both hosted checks exported the same closure.
+Nanoda independently replayed all 123,416 declarations without errors.
+The kernels check formal proofs. Prose, attribution and historical comparisons
+remain matters for review.
 
 \subsection*{Lean-to-paper cross-reference table}
 All paths start with \lean{OmegaBase2/}. The default namespace is
@@ -592,6 +590,7 @@ $J=2^{72}$ (where $k=8$ and $m\ell=703687441933926400$)
 are checked in \lean{Controls.lean} at the repository root.
 
 \clearpage
+\raggedright
 \bibliographystyle{plain}
 \bibliography{references}
 \end{document}
