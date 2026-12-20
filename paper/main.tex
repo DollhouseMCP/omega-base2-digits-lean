@@ -1,0 +1,596 @@
+% !TeX program = pdflatex
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[textwidth=6.16in,textheight=8.94in,top=1.06in,headheight=15pt,headsep=16pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.91]{inconsolata}
+\usepackage{microtype,booktabs,xcolor,fancyhdr,titlesec}
+\definecolor{ink}{HTML}{16344C}
+\definecolor{accent}{HTML}{006763}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[colorlinks,linkcolor=accent,citecolor=accent,urlcolor=accent,
+ pdftitle={Binary Digit Changes of the Lemniscate Period},
+ pdfauthor={Mick Darling},pdfsubject={Diophantine approximation and digit changes}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\scshape Binary digit changes of the lemniscate period}
+\fancyhead[R]{\small\color{ink}Mick Darling}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand\headrulewidth{.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\color{accent}\thesection}{.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.55em}{}
+\titlespacing*{\section}{0pt}{12pt plus 2pt}{7pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt}{4pt}
+\setlength{\parindent}{1.17em}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon_*}
+\newcommand{\CO}{C_\Omega}
+\newcommand{\lean}[1]{\textnormal{\texttt{\detokenize{#1}}}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\fontsize{23}{26}\selectfont\bfseries\color{ink} Binary Digit Changes of the\\Lemniscate Period\par}
+\vspace{9pt}
+{\large Mick Darling}\quad\textperiodcentered\quad Dollhouse Research\\[3pt]
+{\small\href{https://orcid.org/0009-0008-7116-1393}{ORCID 0009-0008-7116-1393}\quad\textperiodcentered\quad 19 December 2026\quad\textperiodcentered\quad Private draft}
+\end{center}
+\noindent{\color{accent}\rule{\linewidth}{.7pt}}
+\begin{list}{}{\leftmargin=1.25em\rightmargin=1.25em\topsep=5pt}
+\item\small
+\textbf{\color{ink}Abstract.}
+We give an explicit lower bound of order $(\log N)^{5/4}/(\log\log N)^{3/4}$ for
+the number of adjacent changes among the first $N$ binary digits of the
+fractional part of the lemniscate period. A block with few changes gives a
+good dyadic approximation. We show that only a bounded number of blocks
+at each fixed parameter can do so, by excluding tuples whose successive
+logarithmic weights grow by a prescribed factor. The proof separates
+the cost of differentiating an elliptic auxiliary polynomial from the
+weight used to impose its vanishing. The resulting counting threshold
+is explicit even though the threshold for interpolation depends on the
+tuple. The results are formalized in Lean~4.
+\end{list}
+
+\section{The binary expansion}
+We use the normalization
+\[
+ \Omega=2\int_0^1\frac{du}{\sqrt{1-u^4}}.
+\]
+For $x\in\R$ put $F_i(x)=\lfloor 2^i x\rfloor$ and $d_i(x)=F_i(x)\bmod 2$
+for $i\in\N=\{0,1,\ldots\}$. The fractional digits begin at $i=1$.
+This convention gives trailing zeros at dyadics. Define
+\[
+ C_x(N)=\#\{1\le i<N:d_i(x)\ne d_{i+1}(x)\}.
+\]
+Thus $C_x(0)=C_x(1)=0$ and the edge from $N$ to $N+1$ never counts.
+Unsubscripted logarithms are natural.
+
+\begin{theorem}\label{main}
+For every $N\in\N$ satisfying $2^{72}\le \lean{Nat.log 2 N}$,
+\begin{equation}\label{rate}
+ \boxed{\displaystyle \CO(N)\ \ge\ 2^{-17}
+       \frac{(\log N)^{5/4}}{(\log\log N)^{3/4}}.}
+\end{equation}
+\end{theorem}
+For $N>0$ the integer logarithm here is $\lfloor\log_2 N\rfloor$.
+The threshold is $N\ge 2^{2^{72}}$, far beyond direct digit computation.
+
+\begin{corollary}\label{limit}
+Inequality~\eqref{rate} holds for all sufficiently large natural $N$, and
+$\displaystyle\lim_{N\to\infty}\CO(N)/\log N=+\infty$.
+\end{corollary}
+The theorem concerns base two. We claim neither optimality of the exponent
+nor an asymptotic formula. In particular, we draw no conclusion about
+normality or the limiting frequency of either digit.
+
+\clearpage
+\section{From denominators to digits}
+\subsection{Context}
+Two questions about a digit string lead to different counting functions.
+Adamczewski and Bugeaud~\cite{ab} study how many distinct factors of a
+given length occur in expansions of algebraic irrationals. For changes
+between consecutive digits see Bugeaud~\cite[\S8.4]{bugeaud} and Bugeaud
+and Evertse~\cite{be}. The count in \cite[\S8.4]{bugeaud} through left
+index $n$ corresponds to $C_x(n+1)$ in base two. Questions about random
+behaviour of the digits of constants, as in Bailey and Crandall~\cite{bc},
+ask for much more information than a lower bound on changes.
+
+Mahler's explicit approximation estimates for $\pi$~\cite{mahler} illustrate
+the unrestricted denominator problem. For $\Omega$, G.~V.~Chudnovsky
+proved that the ordinary irrationality exponent is two~\cite{cubic}.
+G.~V. and D.~V.~Chudnovsky~\cite{cm} treat real CM elliptic periods under
+their rational curve and differential hypotheses, and powers of $\Omega$.
+For digit changes the relevant errors are already of size $q^{-1-\varepsilon}$
+for small $\varepsilon>0$. The restriction to powers of two is essential
+to the argument below.
+
+Yu~\cite[Theorem 1.1 and Corollary 1.4]{yu} obtains fixed-base exponent
+one and superlogarithmic change counts for $\pi$. Our earlier
+formalizations treat partly smooth denominators for $\Omega$~\cite{ell}
+and imaginary-quadratic angles~\cite{angles}. The former supplies the
+elliptic determinant estimates used here. Its product condition on
+preceding weights can grow faster than any fixed multiple of the last
+weight. The exchange argument for $\pi$~\cite{exchange} yields the same
+powers $5/4$ and $3/4$ in every integer base. We adapt that argument to
+the cubic geometry of $\Omega$. A fixed ratio of successive weights will
+cost a fixed spacing of block indices.
+
+\subsection{The approximation input}
+For an integer $k\ge8$ set
+\begin{equation}\label{schedule}
+ T=2^k,\quad \eps=128/T,\quad m=100kT^2,\quad d=32km,\quad D=2^d,\quad \ell=d+3.
+\end{equation}
+For written denominators $q_i\ge2$ put $w_i=\lceil\log q_i\rceil$,
+numbering the $m$ entries from one. The separation conditions are
+\begin{equation}\label{sep}
+ D<w_1,\qquad Dw_i<w_{i+1}\quad(1\le i<m).
+\end{equation}
+\begin{theorem}[Dyadic tuple exclusion]\label{exclude}
+For each $k\ge8$ there are no $p_i\in\Z$, $n_i\in\N$, $n_i\ge1$
+$(1\le i\le m)$ satisfying \eqref{sep} with $q_i=2^{n_i}$ and
+\[
+ \left|\Omega-\frac{p_i}{q_i}\right|\le q_i^{-(1+\eps)}
+ \qquad(1\le i\le m).
+\]
+\end{theorem}
+There is no coprimality or distinct-value hypothesis. Cancelling a power
+of two would change the weights. We prove Theorem~\ref{exclude} in
+Section~\ref{det} after deriving its consequences.
+\begin{corollary}\label{epsilon}
+For any real $\varepsilon>0$ take $k=\max(8,\lceil\log_2(128/\varepsilon)\rceil)$.
+The same exclusion holds with error $q_i^{-(1+\varepsilon)}$ at this $k$.
+\end{corollary}
+\begin{proof}
+Then $2^k\ge128/\varepsilon$, so $\eps\le\varepsilon$ and each error
+bound implies the one in Theorem~\ref{exclude}.
+\end{proof}
+
+\clearpage
+\section{Counting the exceptional blocks}\label{blocks}
+\subsection{Which endpoint of a run?}
+\begin{lemma}\label{run}
+Let $x\in\R$ and $n,s\in\N$. If $d_i(x)=b\in\{0,1\}$ for every
+$n<i\le n+s$, put $p=F_n(x)+b$. Then
+\[
+ |x-p/2^n|\le 2^{-(n+s)},
+ \qquad b=0\ \Longrightarrow\ |x-p/2^n|<2^{-(n+s)}.
+\]
+\end{lemma}
+\begin{proof}
+Since $F_{i+1}=2F_i+d_{i+1}$, induction gives $F_{n+s}+b=2^s(F_n+b)$.
+After multiplication by $2^{n+s}$ the signed error is the fractional part
+of $2^{n+s}x$ minus $b$. It lies in $[0,1)$ for zeros and in $[-1,0)$
+for ones.
+\end{proof}
+At $x=3/8=(.011)_2$, positions 2 and 3 are ones. With $n=1$ and $s=2$,
+$p=\lfloor 2x\rfloor+1=1$, and $|3/8-1/2|=1/8$ attains equality.
+At $9/16=(.1001)_2$ the same positions are zeros and the error is $1/16$.
+
+\subsection{Internal changes}
+Keep \eqref{schedule}. Block $j\ge0$ consists of positions $[2^j,2^{j+1})$.
+Write $c_j(x)$ for the number of changes with left position in
+$[2^j,2^{j+1}-1)$. Mark $j$ when $c_j(x)<T/256$.
+\begin{lemma}\label{approx}
+For every real $x$ and marked $j\ge\ell$ there exist $n\in\N$ and $p\in\Z$ with
+\[
+ 2^j\le n+1,\qquad n<2^{j+1},\qquad |x-p/2^n|\le(2^n)^{-(1+\eps)}.
+\]
+\end{lemma}
+\begin{proof}
+In a nonempty interval of digits $[a,b)$, the internal change positions
+together with $b-1$ are precisely the run ends relative to this interval.
+Assign each digit to the first end weakly to its right. If there are
+$r$ ends and $rs\le b-a$ with $s\ge1$, one fibre has at least $s$
+positions. From its least position $u$ through $u+s-1$ the digits agree,
+since any earlier change would have ended the fibre.
+
+Here $r=c_j(x)+1\le T/256=2^{k-8}$ and $j\ge\ell\ge k$. Take
+\[
+ s=2^{j-(k-8)}=\frac{256\cdot2^j}{T}=\eps\,2^{j+1}.
+\]
+Then $rs\le2^j$. Set $n=u-1$, allowing $n=2^j-1$ at the left edge.
+We have $s\ge\eps n$, so Lemma~\ref{run} gives the claimed error.
+\end{proof}
+
+\subsection{Spacing in the sorted set}
+\begin{lemma}\label{spacing}
+If $S\subset\N$ is finite and $r,h\in\N$ satisfy $rh<|S|$, the entries
+at zero-based indices $h,2h,\ldots,rh$ in increasing order belong to $S$,
+are at least $h$, and consecutive selections differ by at least $h$.
+\end{lemma}
+\begin{proof}
+For the increasing enumeration $f$, induction gives $f(v)\ge f(u)+v-u$
+for $u\le v<|S|$. Apply this first from zero and then to successive indices.
+\end{proof}
+For $S=\{0,1,3,4,8\}$ and $r=h=2$, one-based ranks $3,5$ give $3,8$.
+
+\clearpage
+\section{The finite count and the choice of scale}
+\begin{lemma}\label{marks}
+For $k\ge8$ and $J\in\N$, at most $m\ell$ indices $0\le j<J$ are
+marked for $\Omega$.
+\end{lemma}
+\begin{proof}
+Otherwise apply Lemma~\ref{spacing} to the marked indices with $r=m$ and
+$h=\ell$. The one-based ranks $\ell+1,2\ell+1,\ldots,m\ell+1$ yield
+$j_1\ge\ell$ and $j_{i+1}\ge j_i+\ell$. Use Lemma~\ref{approx} at each.
+For any resulting $j,n$ we have $j\ge2$, hence $n\ge2^j-1\ge3\cdot2^j/4$
+and $n\ge1$. Since $2/3<\log 2<1$,
+\[
+ 2^j/2< w=\lceil n\log 2\rceil<3\cdot2^j.
+\]
+Now $2^\ell=8D$ gives $w_1>4D$ and
+$w_{i+1}>2^{j_{i+1}}/2\ge4D\,2^{j_i}>Dw_i$.
+This contradicts Theorem~\ref{exclude}.
+\end{proof}
+\begin{theorem}[Finite count]\label{finite}
+For $k\ge8$ and $J,N\in\N$ with $2^J\le N$,
+\[
+ \CO(N)\ge\frac{T}{256}(J-m\ell)_+,\qquad u_+=\max(u,0).
+\]
+\end{theorem}
+\begin{proof}
+The internal edges for $j<J$ are disjoint subsets of the edges counted
+by $C_x(N)$, so $\sum_{j<J}c_j(x)\le C_x(N)$. At $x=\Omega$ each unmarked
+block contributes at least $T/256$. Apply Lemma~\ref{marks}.
+\end{proof}
+The loss $m\ell=320000k^3T^4+300kT^2\le320001k^3T^4$ explains the
+fourth root in the choice of $T$. We pay for $m$ gaps of length $d+3$
+in block indices, although the factor in the weight inequalities is $2^d$.
+
+\begin{lemma}\label{scale}
+For $J\ge2^{72}$ put
+\[
+ L=\lfloor\log_2 J\rfloor,\quad Q=\left\lfloor\frac{J}{2^{20}L^3}\right\rfloor,
+ \quad k=\left\lfloor\frac{\lfloor\log_2 Q\rfloor}{4}\right\rfloor.
+\]
+Then $k\ge8$, $2m\ell<J$ and $J\le 2^{24}L^3T^4$.
+\end{lemma}
+\begin{proof}
+For $L\ge72$, induction from $72$ using $(L+1)^3\le2L^3$ gives
+$2^{52}L^3\le2^L$. Thus $Q\ge2^{32}$ and $8\le k\le L$.
+Since $T^4\le Q<16T^4$, we get
+$2^{20}L^3T^4\le J\le2^{24}L^3T^4$. Use $2\cdot320001<2^{20}$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{main} and Corollary~\ref{limit}]
+Take $J=\lfloor\log_2 N\rfloor$ and apply Lemma~\ref{scale}.
+Theorem~\ref{finite} gives $JT\le512\CO(N)$. Write $y=\log N$, $z=\log y$.
+Then $J\log 2\le y<(J+1)\log 2$ gives $0<y\le J\le2y$.
+Since $L\ge72$ and $L\log 2\le\log J\le\log 2+z$, we have $L\le4z$.
+Hence
+\[
+ y^5\le J^5\le2^{24}L^3(JT)^4
+ \le2^{30}z^3(512\CO(N))^4\le z^3(2^{17}\CO(N))^4.
+\]
+Taking fourth roots proves \eqref{rate}. Its hypothesis holds eventually.
+For the limit, first fix $k\ge8$ with $T/512$ above any prescribed real
+bound. Eventually $J\ge2m\ell$ and $J\ge4$, giving
+$\CO(N)/y\ge T/512$ directly.
+\end{proof}
+
+\clearpage
+\section{Nonvanishing on the elliptic curve}\label{geometry}
+We now construct the minors needed for Theorem~\ref{exclude}. The method
+belongs to the tradition of zero estimates of Masser and
+W\"ustholz~\cite{mw} and Philippon~\cite{phil}, and interpolation
+determinants of Laurent~\cite{laurent}. We give the argument for the
+change in separation, using the geometric and analytic results of
+\cite{cubic,ell} at the points indicated below.
+
+\subsection{The matrix}
+Use \eqref{schedule} and put
+\[
+\begin{aligned}
+ t&=1/T,& \eta&=t^2,&\theta&=1-2t+8t^2,& \sigma&=\eta/(16(m+1)),\\
+ A&=1-t,& B&=1-t+t^2,& C&=1+t-2t^2,& Z&=(1+\eta)^m,\\
+ g&=\lfloor C^{m/2}\rfloor,& K&=g^2,& w_0&=B^{-m},& v_0&=4K\theta^m w_0 .
+\end{aligned}
+\]
+Here $w_0$ is an additional degree weight. On $Y^2=X^3-X$ at $(0,0)$,
+write $u=Y$ and let $P(0)=0$, $P^3-P=u^2$. Let $\mathcal L(0)=0$,
+$\mathcal L'=1/(3P^2-1)$ be the formal elliptic logarithm. Subscripts on
+these series below retain terms of degree strictly less than the subscript.
+
+For $H,S\in\N$ the columns are $X^aY^b\mathbf U^\alpha$ with nonnegative
+integer exponents, $b\le1$ and
+$w_0(2a+3b)+\sum_iw_i\alpha_i\le H$.
+Rows consist of $\lambda\in\{0,\ldots,g-1\}+\mathrm i\{0,\ldots,g-1\}$
+and $(s,\beta)\in\N^{m+1}$ with $v_0s+\sum_iw_i\beta_i/\theta<H$.
+For $h_i=\lceil w_i/(\theta v_0)\rceil+1$ the entry is
+\begin{equation}\label{entry}
+ [u^s\mathbf z^\beta]\ P_S(u)^a u^b
+  \prod_{i=1}^m\big(\lambda p_i/q_i+\mathcal L_{h_i}(u)+z_i\big)^{\alpha_i}.
+\end{equation}
+Thus each grid point specifies a packet of Taylor coefficients.
+Write $\Delta$ for the determinant using all rows and one selected column
+per row, in row order.
+
+\begin{theorem}[Cofinal minors]\label{minor}
+Let $k\ge8$, $p_i\in\Z\setminus\{0\}$ and $q_i\in\N$, $q_i\ge2$,
+satisfy \eqref{sep}. For every $L\in\N$ there are $H,S\in\N$ with
+$H\ge L$, $H>0$, $H\le Sv_0$ and an injective selection with $\Delta\ne0$.
+\end{theorem}
+We need no approximation hypothesis here. Even $p_i=q_i$ for all $i$
+is allowed. Each fixed $i$ separates the grid points since its multiplier
+$p_i/q_i$ is nonzero.
+
+\subsection{Volume and weight estimates}
+The scalar comparisons in the construction follow by expansion for
+$0<t\le1/128$. In particular,
+\begin{align*}
+ &1/2<\theta<A<B<1,\qquad 1+\eta\le C\le2,\\
+ &(1+\eta)A\le B,\quad (1+\eta)B\le C\theta,\quad
+ (1+\eta)CB\le1,\quad (1+\eta)C\theta\le1.
+\end{align*}
+Bernoulli's inequality gives $(1+\eta)^{T^2}\ge2$. Since $m+3\le T^4$,
+\[
+ Z\ge 2^{100k}=T^{100}>10000(m+1)T^4.
+\]
+As $m$ is even, rounding the grid side gives $1\le K\le C^m\le4K$.
+Consequently $1<w_0\le2^m$, $v_0\ge Z$, $K/w_0\le1/Z$ and $K\theta^m\le1/Z$.
+
+\clearpage
+\subsection{Two costs for the elliptic direction}
+The original weight vector for jets is $V=(v_0,w_1/\theta,\ldots,w_m/\theta)$.
+We have $v_0\le w_0$ and $(1+\sigma)\theta<1$. Since
+$K(w_0/v_0)\theta^m=1/4$ and $(1+3\sigma)^{m+1}<4$, the two volume tests are
+\[
+ (1+3\sigma)^{m+1}K(w_0/v_0)\theta^m<1,\qquad
+ (1+3\sigma)^m K\theta^m<1.
+\]
+The inflation estimate follows by applying Bernoulli to
+$(1-3\sigma)^{m+1}$ and using $(1-3\sigma)(1+3\sigma)\le1$.
+
+For derivative words charge $V^*=(w_0,w_1/\theta,\ldots,w_m/\theta)$.
+With $\rho=(w_0,w_1,\ldots,w_m)$ we have $V\le V^*\le2\rho$ entrywise.
+This larger cost reduces the set of words for which vanishing is needed.
+The derivative budget per unit degree becomes $e=\sigma/(2(1+\sigma))$,
+independent of $w_0/v_0$. For the two normal-space comparisons set
+\[
+ P_n(s)=2\big[(n+2)(1+(n+2)/s)\big]^{n+2},\qquad
+ M=P_m(\sigma)+3\cdot2^{m+3}P_{m+1}(e).
+\]
+Both $\sigma^{-1}$ and $e^{-1}$ are at most $T^7$. Thus
+$M\le2^{m+6}T^{16(m+3)}$ and
+\[
+ M2^{m+1}w_0\le2^{3m+7+16k(m+3)}<D.
+\]
+By \eqref{sep}, $M2^{m+1}\rho_j<\rho_i$ whenever $0\le j<i\le m$.
+The dimension here counts one elliptic direction.
+
+\begin{lemma}[Frame exchange]\label{frame}
+Let two families of $n=m+1$ vectors over a field in the same vector space
+agree off index zero. Let $M,R\ge1$, $\rho_i>0$, $0<c_i\le R\rho_i$
+and $MR^n\rho_j<\rho_i$ for $j<i$. For every pair of basis index sets
+$A,B$ for the first and second families respectively suppose
+\[
+ \prod_{i\in A}\rho_i\le M\prod_{i\in B}c_i.
+\]
+There is no such pair with $i\in A\setminus B$ and identical membership
+above $i$.
+\end{lemma}
+\begin{proof}
+Equal cardinalities force $i>0$. In the second family, $i$ together with
+the elements of $B$ above $i$ is independent by agreement with the first.
+Extend within $B\cup\{i\}$ to a basis $C$, replacing some $j<i$ by $i$.
+Then $\prod_C\rho>MR^n\prod_B\rho\ge M\prod_B c$.
+Remove zero from $C$ if present and complete in the first family.
+The product cannot decrease since zero has least weight. This contradicts
+the assumed comparison with $B$.
+\end{proof}
+
+\subsection{From excess contact to a constant projection}
+\begin{proof}[Proof of Theorem~\ref{minor}]
+We explain how the curve argument of \cite[\S3.2]{cubic} works with
+these gaps. For a curve meeting the affine chart, use its generating
+coordinates on the cubic times affine $m$-space. The required inequality
+bounds $1+\sigma$ times the sum of weighted contacts at the centres by
+the weighted degree with source weights $(2w_0,3w_0,w_1,\ldots,w_m)$.
+
+\clearpage
+Suppose there is strict excess. The first volume test supplies an
+auxiliary polynomial of sufficiently large weighted degree bound $U$,
+nonzero modulo the cubic, with jets vanishing below $(1+3\sigma)U$
+in the original weights. Take $U\ge6w_0$ large enough also for the
+rectangular estimates of \cite{cubic} with costs $V^*$. The local
+order estimate for a word subtracts its cost from the vanishing
+threshold before multiplying by the contact. Replacing the cost by
+the larger one preserves this lower bound. The curve vanishing argument
+therefore kills all frame words of charged cost at most $eU$ on the curve.
+
+In steps of $eU/(m+3)$ the derivative ideals have a persistent prime
+component contained in the curve kernel, by the height argument of
+\cite{cubic}. A centre exists by strict excess. The Jacobian $3X^2-1$
+takes value $-1$ there, so it survives at this prime. Comparing the two
+local length estimates at that same prime gives the basis product
+inequality of Lemma~\ref{frame} for the coordinate and frame normals,
+with costs $V^*$ and $R=2$. They agree off index zero. The resulting
+exclusion of a highest differing index is precisely the hypothesis of
+the constant-projection argument in \cite{cubic}. Both elliptic coordinates
+are constant and hence zero by evaluation at the centre.
+
+On this fibre the contact sum and degree identify with those of the
+ordinary problem at $(1,U_1,\ldots,U_m)$. The second volume test
+supplies the ordinary auxiliary polynomial. Use the ordinary persistence
+comparison with $P_m(\sigma)$ and the last $m$ directions. The exchange
+argument now uses identical frames. It forces a constant coordinate,
+which rules out excess by coordinatewise distinctness of the centres
+and $(1+\sigma)\theta<1$. This proves the required curve inequality.
+
+The hyperplane and exceptional degree formulas of \cite{cubic} convert
+this inequality into a uniform positive margin on noncontracted curves
+meeting the chart. The contracted and outside-chart cases are unchanged.
+Numerical ampleness on the blowup and the jet surjectivity theorem of
+the frozen distribution give a modulus $R_0>0$ fixed before the centres.
+For each coordinatewise distinct set of centres there is an $H_0$ such
+that every $H\ge H_0$ divisible by $R_0$ gives a surjective packet map.
+The coefficient comparison gives full row rank in \eqref{entry} with
+$S=\lceil H/v_0\rceil$. Choose such a multiple at least $\max(1,L)$
+and select independent columns. This proves the assertion.
+\end{proof}
+
+\section{Two bounds on the same determinant}\label{det}
+\subsection{The fixed costs}
+Put $\nu=1+\eps$, $x=A(1-\eta)$ and $X_*=(8m+16)T^2+1$.
+The scalar exponent parameter is $\nu+1$, including the contribution of
+dyadic divisibility. The approximation exponent remains $\nu$. Expansion gives
+\[
+ G=(\nu+1)(x-\theta)-(1-\theta)>4\eta,\qquad
+ X_*<T^7<D<w_i .
+\]
+Write $c_{\rm lcm}$ for the least-common-multiple constant of \cite{cubic},
+bounded by $6$ in \cite{ell}. The costs including dyadic clearing are
+\begin{align*}
+ E_a&=\frac{c_{\rm lcm}m}{\theta v_0}
+       +c_{\rm lcm}\sum_i\frac1{w_i}+\frac{\theta+1}{X_*},\\
+ E_b&=\frac{1000K}{w_0}+\frac{\log 2}{v_0}
+          +\frac{\nu+\log(256K)}{X_*}.
+\end{align*}
+
+\clearpage
+The terms involving $v_0,w_0$ sum to at most $(12m+1001)/Z<\eta$.
+For the remaining terms use $K\le2^m$, $\nu+1\le3$ and
+$\log(256K)\le m+8$. Their sum is at most
+$(6m+\theta+1+\nu+m+8)/X_*<\eta$. Thus $E_a+E_b<2\eta$.
+
+\subsection{The collision and displacement alternatives}
+\begin{proof}[Proof of Theorem~\ref{exclude}]
+Fix a putative tuple. Each $p_i$ is nonzero since $\Omega\ge2$ and
+$q_i^{-\nu}<1$. Write $r_H$ for the number of rows, $\mu_H$ for the
+mean of $\sum_iw_i\beta_i/H$ over the rows, and
+\[
+ B_H=\#\{\alpha\in\N^m:\textstyle\sum_iw_i\alpha_i\le AH\},
+ \qquad c_H=\frac{\log 2}{4}\frac{\eta^2 r_H}{H B_H}.
+\]
+The row cutoff gives $\mu_H\le\theta$. The simplex counts of
+\cite{cubic} give
+\[
+ c_H\longrightarrow
+ \frac{\log 2}{4}\frac{\eta^2 K\theta^m}{(m+1)v_0 A^m}
+ =\frac{\log 2}{4}\frac{\eta^2(B/A)^m}{4(m+1)}>3.
+\]
+Indeed $(B/A)^m\ge Z$ and $\eta^2 Z>10000(m+1)$.
+For a nonzero selected determinant put $Y_H=\log|\Delta|/(r_HH)$.
+
+The base-two clearing estimate of \cite{ell} gives, for all sufficiently
+large $H$, every truncation and every nonzero minor,
+\begin{equation}\label{low}
+ -1+x-E_a\le Y_H .
+\end{equation}
+To see the source of $x$, expand the cleared rows in Gaussian integer
+vectors. A repeated vector label kills a determinant term. The condition
+for the count of low-cost labels in \cite{ell} is
+\[
+ (m+1)\frac{v_0}{w_0}(A/\theta)^m
+ =4(m+1)KA^m\le4(m+1)/Z<\eta.
+\]
+Thus the low-cost fraction is eventually at most $\eta$, leaving the
+factor $A(1-\eta)$. The cofactor in $q_i=1\cdot 2^{n_i}$ is one, so
+the whole base divisibility contribution survives. The extra $1/X_*$
+is included in $E_a$.
+
+For $H>0$ integral and $Sv_0\ge H$, the analytic estimate of \cite{ell}
+uses the growth bound for the cleared monomials, with cost $1000$.
+For the same selection it gives
+\begin{equation}\label{up}
+ Y_H\le E_b+e_H+\max\{-c_H,-\nu(x-\mu_H)\},\qquad e_H\longrightarrow0.
+\end{equation}
+Choose a common cutoff for \eqref{low}, $e_H<\eta$ and $c_H>2$.
+Only now apply Theorem~\ref{minor} above its ceiling. If the first
+alternative attains the maximum, \eqref{low}--\eqref{up} force
+$1+x<E_a+E_b+e_H<3\eta$, impossible since $x\ge0$ and $4\eta\le1$.
+In the second case they force
+\[
+ 4\eta<G=x-1+\nu(x-\theta)\le x-1+\nu(x-\mu_H)
+ \le E_a+E_b+e_H<3\eta .
+\]
+Both alternatives are impossible.
+\end{proof}
+The cutoff was chosen after the tuple. This proof gives no effective
+bound for the last exceptional denominator of an individual approximation.
+
+\clearpage
+\section{Methodology, Tooling, and Verification}
+Mick Darling directed the research. The cross-family workflow used
+Google Antigravity (Jarvis) for orchestration and OpenAI Codex
+(\lean{gpt-6.3-astra}) for development and drafting. Anthropic Claude
+(Fable) independently reviewed the Milestone~3 sources read-only,
+including the endpoint cases and the constants. OpenAI Dot (Puck)
+independently verified the hosted replay records for the pull request
+and merged proof. The drafting environment reported Codex CLI
+\lean{0.179.0-alpha.5.1} and DollhouseMCP server \lean{2.1.3}.
+
+The DollhouseMCP portable modular ensembles supported four checks.
+See \href{https://dollhouseresearch.com/research/mathematical-tooling/}{Mathematical Tooling \& Formal Verification} for the workflow.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\lean{diophantine-transcendence-referee} & Diophantine arguments\\
+\lean{lean4-formalization-auditor} & Formalization review\\
+\lean{lean4-statement-and-axiom-audit} & Statements and dependencies\\
+\lean{research-claims-fact-checker} & Literature and attribution
+\end{tabular}
+\end{center}
+
+\noindent
+The formal evidence rests on the Lean~4.34.1 kernel, independent Nanoda
+replay and unmodified upstream Mathlib, revision
+\lean{d13f23b723b8a846827a245b89c10fc7d3f11612}.
+All 60 public theorems report exactly
+\lean{[propext, Classical.choice, Quot.sound]}. The two hosted checks
+exported the same closure and replayed 123,416 declarations without
+errors. The separate receipts identify the proof revisions, tool pins
+and timestamped bundle. Kernel checks cover the formal statements.
+Translation into prose, attribution and historical comparisons remain
+matters for review.
+
+\subsection*{Lean-to-paper cross-reference table}
+All paths start with \lean{OmegaBase2/}. The default namespace is
+\lean{QuadraticPi.OmegaBase2.Schedule}. For the curve and packet rows omit
+\lean{Schedule}. For Lemma~\ref{frame} use \lean{PiExchange}.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Result & Declaration & File\\
+\midrule
+Theorem~\ref{main} & \lean{omega_binary_digitChanges_lower} & \lean{DigitChanges.lean}\\
+Corollary~\ref{limit} & \lean{omega_binary_digitChanges_eventually} & \lean{DigitChanges.lean}\\
+ & \lean{omega_binary_digitChanges_superLog} & \lean{DigitChanges.lean}\\
+Theorem~\ref{exclude} & \lean{ratio_tuple_exclusion} & \lean{RatioTupleExclusion.lean}\\
+Corollary~\ref{epsilon} & \lean{ratio_tuple_exclusion_of_epsilon} & \lean{RatioTupleExclusion.lean}\\
+Lemma~\ref{run} & \lean{run_error} & \lean{DigitChanges.lean}\\
+Lemma~\ref{approx} & \lean{marked_approximation} & \lean{DigitChanges.lean}\\
+Lemma~\ref{spacing} & \lean{selectedBlock_spacing} & \lean{DigitChanges.lean}\\
+Lemma~\ref{marks} & \lean{marked_card_le} & \lean{DigitChanges.lean}\\
+Theorem~\ref{finite} & \lean{digitChanges_lower_finite} & \lean{DigitChanges.lean}\\
+Lemma~\ref{scale} & \lean{digitScale_bounds} & \lean{DigitChanges.lean}\\
+Theorem~\ref{minor} & \lean{cofinal_minors} & \lean{RatioMinors.lean}\\
+Lemma~\ref{frame} & \lean{frameExchange} & \lean{ExchangeLemma.lean}\\
+\midrule
+Weight gaps & \lean{gaps} & \lean{RatioParameters.lean}\\
+Curve bound & \lean{weighted_curve_inequality} & \lean{RatioCurveInequality.lean}\\
+Packets & \lean{actual_eventual_packetMap_of_ample} & \lean{RatioInterpolation.lean}\\
+Fixed costs & \lean{finite_cost_lt_two_eta} & \lean{RatioMinors.lean}\\
+Bound \eqref{low} & \lean{eventually_dyadic_minor_lower} & \lean{RatioTupleExclusion.lean}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\noindent
+The examples at $3/8$, the sorted ranks and the boundary
+$J=2^{72}$ (where $k=8$ and $m\ell=703687441933926400$)
+are checked in \lean{Controls.lean} at the repository root.
+
+\clearpage
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

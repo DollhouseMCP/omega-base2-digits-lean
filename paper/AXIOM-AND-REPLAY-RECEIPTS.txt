@@ -1,0 +1,120 @@
+Binary Digit Changes of the Lemniscate Period
+Mick Darling | Dollhouse Research | 19 December 2026 | PRIVATE
+
+Proof records only. The later paper and PDF are outside the timestamped bundle.
+All times are UTC.
+
+GitHub Actions | Lean 4 Verification
+PR #5 head 8d0e51c5bc3fe5d7196c0ac3225ee429ac53659b
+Run 50536827226 | job 155935493586 | SUCCESS
+https://github.com/DollhouseMCP/omega-base2-digits-lean/actions/runs/50536827226/job/155935493586
+Merged main e4fb9b2f0f17033fc0701c3a1e32d17ac6656ed2
+Run 50543575415 | job 155956648054 | SUCCESS
+https://github.com/DollhouseMCP/omega-base2-digits-lean/actions/runs/50543575415/job/155956648054
+
+The project records independent verification of both runs by OpenAI Dot
+(Puck). The following selected lines agree in the two hosted job logs.
+Timestamps are removed. The theorem lines below also join wrapped lines.
+Mathlib pin d13f23b723b8a846827a245b89c10fc7d3f11612
+
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Build completed successfully (5837 jobs).
+Verified 60 public theorems with exactly [propext, Classical.choice, Quot.sound].
+lean4export 076e8e57707e813375e8f9da8bf989799ace9680
+Nanoda 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+Exporter exit 0
+Export SHA-256 dc52af0a587c1a2ac7c96205fff167bbc40ea0da52ceab7d60ee874ed3119a1c
+Checked 123416 declarations with no errors
+Nanoda exit 0
+
+The M3 local report records the same export digest and replay count,
+both exits 0, and leanchecker replay of all eight project modules.
+The first 46 printed statements and axiom records matched M2 byte for byte.
+The hosted workflow uses Nanoda. The leanchecker run was local.
+
+Timestamp and signature record | omega-base2-m3-e4fb9b2
+From attestation.json, commitment.txt, receipts.json and verification.json
+Created 2026-12-19T21:46:08Z
+Commitment SHA-256 (value recorded in commitment.txt)
+bc62f74508e6544dfd683fea505636c3659062b8d4b11f8cb041261a0d7f5de5
+Manifest SHA-256 (1421 files, comprising 1419 source files, audit and report)
+e628c1b0051439b37247b2ef031227b65603553fc2400e1cda2303c54ceee353
+Ed25519 signer fingerprint
+SHA256:hjeS/vV3vqDJ0SzklXVQTXl5SJEeFyA3IYnL6rvEnaw
+Signature namespace dollhouse-research-proof
+Recorded verified signatures on manifest.sha256, attestation.json,
+commitment.txt and receipts.json
+RFC 3161 DigiCert 2026-12-19T21:46:09Z verified
+RFC 3161 FreeTSA  2026-12-19T21:46:09.557Z verified
+OpenTimestamps BITCOIN | digest and structure checks passed
+980846  2026-12-19T21:55:25Z
+000000000000000000011ae2eb70a60d1bd37afdd11f677f54bd8dc2513cc16d
+980849  2026-12-19T22:10:22Z
+000000000000000000016f63203ff82f63edefc6a35703ed0763d52396d78abb
+
+The bundle predates completion of the merged-main job. The block times
+refer to anchoring of the commitment. They do not date the later job result.
+Original signatures, timestamp responses and OTS proofs remain in the
+separate private archive. This transcript is not a replacement for them.
+
+Axiom output in export order | 60 public declarations
+'PiExchange.frameExchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PiExchange.ordinaryExchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.Margins.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.Margins.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.Margins.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.Margins.word_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.Margins.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.original_contacts_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.persistent_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.Margins.original_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.logarithmic_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.weighted_curve_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.Schedule.dimension_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.Schedule.exponent_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.Schedule.threshold_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.Schedule.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.Schedule.dimension_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.Schedule.grid_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.Schedule.weight_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.Schedule.theta_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.Schedule.margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.Schedule.parameter_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.Schedule.label_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.Schedule.initial_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.Schedule.collision_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.Schedule.collision_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.Schedule.scalar_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.Schedule.gap_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.Schedule.above_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.Schedule.gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.affine_curve_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.uniform_curve_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.interpolationBundle_ample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.actual_blowupBundle_ample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.actual_eventual_packetMap_of_ample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.dyadic_centers_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.matrix_surjective_of_epa_packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.exists_selectedMinor_of_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.Schedule.finite_cost_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.Schedule.logWeights_above_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.Schedule.cofinal_minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.Schedule.finite_cost_lt_two_eta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.Schedule.numerator_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.Schedule.eventually_dyadic_minor_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.Schedule.ratio_tuple_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.Schedule.ratio_tuple_exclusion_of_epsilon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.Schedule.runEnds_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.Schedule.binaryDigit_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.Schedule.run_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.Schedule.long_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.Schedule.marked_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.Schedule.selectedBlock_spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.Schedule.marked_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.Schedule.internalChanges_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.Schedule.digitChanges_lower_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.Schedule.block_loss_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.Schedule.digitScale_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.Schedule.omega_binary_digitChanges_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.Schedule.omega_binary_digitChanges_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticPi.OmegaBase2.Schedule.omega_binary_digitChanges_superLog' depends on axioms: [propext, Classical.choice, Quot.sound]
